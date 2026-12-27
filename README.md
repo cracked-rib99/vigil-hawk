@@ -48,3 +48,6 @@ Headings, the main menu and button hints use [MGS1 Codec and MGS1 HUD](https://g
     build\Release\VigilTests.exe          (add --net to also check the online services answer)
 
 `tools\sign.ps1` signs the program as NightHawk Software with a self-made certificate, created on first use in your Windows certificate store. Run it after every build, because building removes the signature. Windows does not trust the certificate, so it still shows the publisher as unknown.
+
+## Licence
+Vigil Hawk's own code is under the [MIT licence](LICENSE). That does not cover the fonts in `fonts` (CC BY-SA 4.0) or the ClamAV files in the release zip (GNU GPL version 2, with its own licence files).
