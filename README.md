@@ -1,6 +1,6 @@
 # Vigil Hawk
 
-A second-opinion malware scanner for Windows with a PS2-inspired interface. Written in C++ with only Windows' own libraries. Keep Windows Security turned on: Vigil Hawk scans when you ask, and does not block malware before it runs.
+A second-option malware scanner for Windows with a PS2-inspired interface. Written in C++ with only Windows' own libraries. Keep Windows Security turned on: Vigil Hawk scans when you ask, and does not block malware before it runs.
 
 ## Use
 Run `dist\Vigil Hawk.exe`. You can also drop files on the window, or pass paths on the command line.
