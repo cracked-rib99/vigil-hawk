@@ -10,6 +10,7 @@ Copy-Item $exe $out
 Copy-Item "$clam\*.dll", "$clam\clamscan.exe", "$clam\freshclam.exe", "$clam\COPYING.txt" "$out\clamav"
 Copy-Item "$clam\certs", "$clam\COPYING" "$out\clamav" -Recurse
 Copy-Item "$root\fonts\MGS1 Fonts LICENSE.txt" "$out\licences"
+Copy-Item "$root\LICENSE" "$out\licences\Vigil Hawk LICENSE.txt"
 $v = [regex]::Match((& "$clam\clamscan.exe" --version), 'ClamAV ([\d.]+)').Groups[1].Value
 @"
 VIGIL HAWK by NightHawk Software
@@ -24,7 +25,8 @@ Windows may say it protected your PC, because it doesn't know the publisher. Cho
 Keep Windows Security turned on. Vigil Hawk scans when you ask and doesn't block malware before it runs.
 Your settings are kept in the data folder beside the program. They include your scan history, so leave that folder out if you pass this on.
 
-CREDITS
+LICENCE AND CREDITS
+Vigil Hawk's own code is under the MIT licence, in the licences folder. Source code: https://github.com/cracked-rib99/vigil-hawk
 ClamAV $v, in the clamav folder, is by Cisco Systems, Inc. It is free software under the GNU GPL version 2 and is included unmodified.
 Its licences are in that folder. Source code: https://github.com/Cisco-Talos/clamav/releases/tag/clamav-$v
 The pixel fonts MGS1 Codec and MGS1 HUD are by Andrew Gleeson (https://gleeson.itch.io/mgs1-fonts), unmodified, under CC BY-SA 4.0.
