@@ -1,0 +1,6 @@
+build/
+dist/
+share/
+data/
+vigil.ini
+*.pfx

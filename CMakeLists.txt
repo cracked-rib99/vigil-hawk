@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.20)
+project(Vigil LANGUAGES CXX RC)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_compile_definitions(UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN _WIN32_WINNT=0x0A00)
+add_compile_options(/MP /W4 /utf-8 /permissive-)
+
+add_library(engine STATIC src/util.cpp src/threatdb.cpp src/quarantine.cpp src/trust.cpp src/scanner.cpp src/signatures.cpp)
+target_link_libraries(engine PUBLIC bcrypt winhttp wintrust crypt32 shell32 ole32 advapi32)
+
+add_executable(Vigil WIN32 src/main.cpp src/gfx.cpp src/sound.cpp src/app.rc src/app.manifest)
+set_source_files_properties(src/app.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_SOURCE_DIR}/fonts/MGS1 Codec.ttf;${CMAKE_SOURCE_DIR}/fonts/MGS1 HUD.ttf")
+target_link_libraries(Vigil PRIVATE engine d3d11 dxgi d2d1 dwrite d3dcompiler winmm user32 gdi32)
+set_target_properties(Vigil PROPERTIES OUTPUT_NAME "Vigil Hawk" RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/dist")
+
+add_executable(VigilTests tests/tests.cpp)
+target_include_directories(VigilTests PRIVATE src)
+target_link_libraries(VigilTests PRIVATE engine)
+enable_testing()
+add_test(NAME engine COMMAND VigilTests)
